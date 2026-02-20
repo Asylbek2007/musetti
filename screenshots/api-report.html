@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager API Detailed Screens</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #111827;
+      --border: #2b374b;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #0ea5e9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: radial-gradient(circle at 20% 20%, #1e293b 0%, #0b1220 45%, #060b16 100%);
+      color: var(--text);
+    }
+    .container { max-width: 1500px; margin: 0 auto; }
+    .hero {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(6px);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 28px; color: #e2e8f0; }
+    .hero p { margin: 0; color: var(--muted); font-size: 15px; }
+    .screen {
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .screen-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .screen-header h2 {
+      margin: 0;
+      font-size: 18px;
+      color: #f8fafc;
+      overflow-wrap: anywhere;
+    }
+    .status {
+      color: #fff;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 10px;
+      white-space: nowrap;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .panel {
+      background: #0b1324;
+      border: 1px solid #253347;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .panel h3 {
+      margin: 0;
+      padding: 10px 12px;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      color: #bae6fd;
+      background: #0d1b31;
+      border-bottom: 1px solid #253347;
+      text-transform: uppercase;
+    }
+    pre {
+      margin: 0;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #d1d5db;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 520px;
+      overflow: auto;
+    }
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>Task Manager API: Detailed Execution Screens</h1>
+      <p>Generated at: 2026-02-20T09:41:10.285Z | Base URL: http://localhost:3000/api</p>
+    </header>
+    
+      <section class="screen" id="screen-1" data-filename="01-get-tasks">
+        <div class="screen-header">
+          <h2>01. GET /tasks</h2>
+          <span class="status" style="background:#b91c1c">401 Unauthorized</span>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h3>Request</h3>
+            <pre>{
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;path&quot;: &quot;/tasks&quot;,
+  &quot;body&quot;: null
+}</pre>
+          </div>
+          <div class="panel">
+            <h3>Response</h3>
+            <pre>{
+  &quot;status&quot;: 401,
+  &quot;statusText&quot;: &quot;Unauthorized&quot;,
+  &quot;body&quot;: {
+    &quot;statusCode&quot;: 401,
+    &quot;timestamp&quot;: &quot;2026-02-20T09:41:10.222Z&quot;,
+    &quot;path&quot;: &quot;/api/tasks&quot;,
+    &quot;message&quot;: &quot;Unauthorized&quot;
+  }
+}</pre>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="screen" id="screen-2" data-filename="02-post-auth-login">
+        <div class="screen-header">
+          <h2>02. POST /auth/login</h2>
+          <span class="status" style="background:#047857">200 OK</span>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h3>Request</h3>
+            <pre>{
+  &quot;method&quot;: &quot;POST&quot;,
+  &quot;path&quot;: &quot;/auth/login&quot;,
+  &quot;body&quot;: {
+    &quot;username&quot;: &quot;admin&quot;,
+    &quot;password&quot;: &quot;admin123&quot;
+  }
+}</pre>
+          </div>
+          <div class="panel">
+            <h3>Response</h3>
+            <pre>{
+  &quot;status&quot;: 200,
+  &quot;statusText&quot;: &quot;OK&quot;,
+  &quot;body&quot;: {
+    &quot;accessToken&quot;: &quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQiOjE3NzE1ODA0NzAsImV4cCI6MTc3MTU4NDA3MH0.GKnAPmUmQUZHDL-h0bKxuocutMZUhlalSBqMgiOtNhM&quot;
+  }
+}</pre>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="screen" id="screen-3" data-filename="03-post-tasks">
+        <div class="screen-header">
+          <h2>03. POST /tasks</h2>
+          <span class="status" style="background:#047857">201 Created</span>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h3>Request</h3>
+            <pre>{
+  &quot;method&quot;: &quot;POST&quot;,
+  &quot;path&quot;: &quot;/tasks&quot;,
+  &quot;body&quot;: {
+    &quot;title&quot;: &quot;Prepare report 1771580470197&quot;,
+    &quot;description&quot;: &quot;Collect metrics and prepare final report&quot;,
+    &quot;status&quot;: &quot;TODO&quot;,
+    &quot;priority&quot;: &quot;HIGH&quot;
+  }
+}</pre>
+          </div>
+          <div class="panel">
+            <h3>Response</h3>
+            <pre>{
+  &quot;status&quot;: 201,
+  &quot;statusText&quot;: &quot;Created&quot;,
+  &quot;body&quot;: {
+    &quot;id&quot;: &quot;c495212e-abfe-4f23-a357-b660ffe2b9d6&quot;,
+    &quot;title&quot;: &quot;Prepare report 1771580470197&quot;,
+    &quot;description&quot;: &quot;Collect metrics and prepare final report&quot;,
+    &quot;status&quot;: &quot;TODO&quot;,
+    &quot;priority&quot;: &quot;HIGH&quot;,
+    &quot;createdAt&quot;: &quot;2026-02-20T09:41:10.252Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-02-20T09:41:10.252Z&quot;
+  }
+}</pre>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="screen" id="screen-4" data-filename="04-post-tasks">
+        <div class="screen-header">
+          <h2>04. POST /tasks</h2>
+          <span class="status" style="background:#047857">201 Created</span>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h3>Request</h3>
+            <pre>{
+  &quot;method&quot;: &quot;POST&quot;,
+  &quot;path&quot;: &quot;/tasks&quot;,
+  &quot;body&quot;: {
+    &quot;title&quot;: &quot;Fix bug 1771580470197&quot;,
+    &quot;description&quot;: &quot;Investigate and fix production issue&quot;,
+    &quot;status&quot;: &quot;IN_PROGRESS&quot;,
+    &quot;priority&quot;: &quot;MEDIUM&quot;
+  }
+}</pre>
+          </div>
+          <div class="panel">
+            <h3>Response</h3>
+            <pre>{
+  &quot;status&quot;: 201,
+  &quot;statusText&quot;: &quot;Created&quot;,
+  &quot;body&quot;: {
+    &quot;id&quot;: &quot;88fb7d4b-063c-4d36-9228-4fe0b464cca7&quot;,
+    &quot;title&quot;: &quot;Fix bug 1771580470197&quot;,
+    &quot;description&quot;: &quot;Investigate and fix production issue&quot;,
+    &quot;status&quot;: &quot;IN_PROGRESS&quot;,
+    &quot;priority&quot;: &quot;MEDIUM&quot;,
+    &quot;createdAt&quot;: &quot;2026-02-20T09:41:10.260Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-02-20T09:41:10.260Z&quot;
+  }
+}</pre>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="screen" id="screen-5" data-filename="05-post-tasks">
+        <div class="screen-header">
+          <h2>05. POST /tasks</h2>
+          <span class="status" style="background:#047857">201 Created</span>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h3>Request</h3>
+            <pre>{
+  &quot;method&quot;: &quot;POST&quot;,
+  &quot;path&quot;: &quot;/tasks&quot;,
+  &quot;body&quot;: {
+    &quot;title&quot;: &quot;Write tests 1771580470197&quot;,
+    &quot;description&quot;: &quot;Write unit tests for services&quot;,
+    &quot;status&quot;: &quot;DONE&quot;,
+    &quot;priority&quot;: &quot;LOW&quot;
+  }
+}</pre>
+          </div>
+          <div class="panel">
+            <h3>Response</h3>
+            <pre>{
+  &quot;status&quot;: 201,
+  &quot;statusText&quot;: &quot;Created&quot;,
+  &quot;body&quot;: {
+    &quot;id&quot;: &quot;63df0d79-46f4-4348-8a48-423f725e1fa4&quot;,
+    &quot;title&quot;: &quot;Write tests 1771580470197&quot;,
+    &quot;description&quot;: &quot;Write unit tests for services&quot;,
+    &quot;status&quot;: &quot;DONE&quot;,
+    &quot;priority&quot;: &quot;LOW&quot;,
+    &quot;createdAt&quot;: &quot;2026-02-20T09:41:10.262Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-02-20T09:41:10.262Z&quot;
+  }
+}</pre>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="screen" id="screen-6" data-filename="06-get-tasks">
+        <div class="screen-header">
+          <h2>06. GET /tasks</h2>
+          <span class="status" style="background:#047857">200 OK</span>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h3>Request</h3>
+            <pre>{
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;path&quot;: &quot;/tasks&quot;,
+  &quot;body&quot;: null
+}</pre>
+          </div>
+          <div class="panel">
+            <h3>Response</h3>
+            <pre>{
+  &quot;status&quot;: 200,
+  &quot;statusText&quot;: &quot;OK&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;id&quot;: &quot;63df0d79-46f4-4348-8a48-423f725e1fa4&quot;,
+      &quot;title&quot;: &quot;Write tests 1771580470197&quot;,
+      &quot;description&quot;: &quot;Write unit tests for services&quot;,
+      &quot;status&quot;: &quot;DONE&quot;,
+      &quot;priority&quot;: &quot;LOW&quot;,
+      &quot;createdAt&quot;: &quot;2026-02-20T09:41:10.262Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-02-20T09:41:10.262Z&quot;
+    },
+    {
+      &quot;id&quot;: &quot;88fb7d4b-063c-4d36-9228-4fe0b464cca7&quot;,
+      &quot;title&quot;: &quot;Fix bug 1771580470197&quot;,
+      &quot;description&quot;: &quot;Investigate and fix production issue&quot;,
+      &quot;status&quot;: &quot;IN_PROGRESS&quot;,
+      &quot;priority&quot;: &quot;MEDIUM&quot;,
+      &quot;createdAt&quot;: &quot;2026-02-20T09:41:10.260Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-02-20T09:41:10.260Z&quot;
+    },
+    {
+      &quot;id&quot;: &quot;c495212e-abfe-4f23-a357-b660ffe2b9d6&quot;,
+      &quot;title&quot;: &quot;Prepare report 1771580470197&quot;,
+      &quot;description&quot;: &quot;Collect metrics and prepare final report&quot;,
+      &quot;status&quot;: &quot;TODO&quot;,
+      &quot;priority&quot;: &quot;HIGH&quot;,
+      &quot;createdAt&quot;: &quot;2026-02-20T09:41:10.252Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-02-20T09:41:10.252Z&quot;
+    }
+  ]
+}</pre>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="screen" id="screen-7" data-filename="07-get-tasks-status-todo">
+        <div class="screen-header">
+          <h2>07. GET /tasks?status=TODO</h2>
+          <span class="status" style="background:#047857">200 OK</span>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h3>Request</h3>
+            <pre>{
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;path&quot;: &quot;/tasks?status=TODO&quot;,
+  &quot;body&quot;: null
+}</pre>
+          </div>
+          <div class="panel">
+            <h3>Response</h3>
+            <pre>{
+  &quot;status&quot;: 200,
+  &quot;statusText&quot;: &quot;OK&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;id&quot;: &quot;c495212e-abfe-4f23-a357-b660ffe2b9d6&quot;,
+      &quot;title&quot;: &quot;Prepare report 1771580470197&quot;,
+      &quot;description&quot;: &quot;Collect metrics and prepare final report&quot;,
+      &quot;status&quot;: &quot;TODO&quot;,
+      &quot;priority&quot;: &quot;HIGH&quot;,
+      &quot;createdAt&quot;: &quot;2026-02-20T09:41:10.252Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-02-20T09:41:10.252Z&quot;
+    }
+  ]
+}</pre>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="screen" id="screen-8" data-filename="08-get-tasks-priority-high-sortdirection-asc">
+        <div class="screen-header">
+          <h2>08. GET /tasks?priority=HIGH&amp;sortDirection=ASC</h2>
+          <span class="status" style="background:#047857">200 OK</span>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h3>Request</h3>
+            <pre>{
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;path&quot;: &quot;/tasks?priority=HIGH&amp;sortDirection=ASC&quot;,
+  &quot;body&quot;: null
+}</pre>
+          </div>
+          <div class="panel">
+            <h3>Response</h3>
+            <pre>{
+  &quot;status&quot;: 200,
+  &quot;statusText&quot;: &quot;OK&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;id&quot;: &quot;c495212e-abfe-4f23-a357-b660ffe2b9d6&quot;,
+      &quot;title&quot;: &quot;Prepare report 1771580470197&quot;,
+      &quot;description&quot;: &quot;Collect metrics and prepare final report&quot;,
+      &quot;status&quot;: &quot;TODO&quot;,
+      &quot;priority&quot;: &quot;HIGH&quot;,
+      &quot;createdAt&quot;: &quot;2026-02-20T09:41:10.252Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-02-20T09:41:10.252Z&quot;
+    }
+  ]
+}</pre>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="screen" id="screen-9" data-filename="09-get-tasks-createdfrom-2026-01-01t00-00-00-000z-cre">
+        <div class="screen-header">
+          <h2>09. GET /tasks?createdFrom=2026-01-01T00:00:00.000Z&amp;createdTo=2026-12-31T23:59:59.999Z</h2>
+          <span class="status" style="background:#047857">200 OK</span>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h3>Request</h3>
+            <pre>{
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;path&quot;: &quot;/tasks?createdFrom=2026-01-01T00:00:00.000Z&amp;createdTo=2026-12-31T23:59:59.999Z&quot;,
+  &quot;body&quot;: null
+}</pre>
+          </div>
+          <div class="panel">
+            <h3>Response</h3>
+            <pre>{
+  &quot;status&quot;: 200,
+  &quot;statusText&quot;: &quot;OK&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;id&quot;: &quot;63df0d79-46f4-4348-8a48-423f725e1fa4&quot;,
+      &quot;title&quot;: &quot;Write tests 1771580470197&quot;,
+      &quot;description&quot;: &quot;Write unit tests for services&quot;,
+      &quot;status&quot;: &quot;DONE&quot;,
+      &quot;priority&quot;: &quot;LOW&quot;,
+      &quot;createdAt&quot;: &quot;2026-02-20T09:41:10.262Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-02-20T09:41:10.262Z&quot;
+    },
+    {
+      &quot;id&quot;: &quot;88fb7d4b-063c-4d36-9228-4fe0b464cca7&quot;,
+      &quot;title&quot;: &quot;Fix bug 1771580470197&quot;,
+      &quot;description&quot;: &quot;Investigate and fix production issue&quot;,
+      &quot;status&quot;: &quot;IN_PROGRESS&quot;,
+      &quot;priority&quot;: &quot;MEDIUM&quot;,
+      &quot;createdAt&quot;: &quot;2026-02-20T09:41:10.260Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-02-20T09:41:10.260Z&quot;
+    },
+    {
+      &quot;id&quot;: &quot;c495212e-abfe-4f23-a357-b660ffe2b9d6&quot;,
+      &quot;title&quot;: &quot;Prepare report 1771580470197&quot;,
+      &quot;description&quot;: &quot;Collect metrics and prepare final report&quot;,
+      &quot;status&quot;: &quot;TODO&quot;,
+      &quot;priority&quot;: &quot;HIGH&quot;,
+      &quot;createdAt&quot;: &quot;2026-02-20T09:41:10.252Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-02-20T09:41:10.252Z&quot;
+    }
+  ]
+}</pre>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="screen" id="screen-10" data-filename="10-get-tasks-c495212e-abfe-4f23-a357-b660ffe2b9d6">
+        <div class="screen-header">
+          <h2>10. GET /tasks/c495212e-abfe-4f23-a357-b660ffe2b9d6</h2>
+          <span class="status" style="background:#047857">200 OK</span>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h3>Request</h3>
+            <pre>{
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;path&quot;: &quot;/tasks/c495212e-abfe-4f23-a357-b660ffe2b9d6&quot;,
+  &quot;body&quot;: null
+}</pre>
+          </div>
+          <div class="panel">
+            <h3>Response</h3>
+            <pre>{
+  &quot;status&quot;: 200,
+  &quot;statusText&quot;: &quot;OK&quot;,
+  &quot;body&quot;: {
+    &quot;id&quot;: &quot;c495212e-abfe-4f23-a357-b660ffe2b9d6&quot;,
+    &quot;title&quot;: &quot;Prepare report 1771580470197&quot;,
+    &quot;description&quot;: &quot;Collect metrics and prepare final report&quot;,
+    &quot;status&quot;: &quot;TODO&quot;,
+    &quot;priority&quot;: &quot;HIGH&quot;,
+    &quot;createdAt&quot;: &quot;2026-02-20T09:41:10.252Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-02-20T09:41:10.252Z&quot;
+  }
+}</pre>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="screen" id="screen-11" data-filename="11-patch-tasks-88fb7d4b-063c-4d36-9228-4fe0b464cca7">
+        <div class="screen-header">
+          <h2>11. PATCH /tasks/88fb7d4b-063c-4d36-9228-4fe0b464cca7</h2>
+          <span class="status" style="background:#047857">200 OK</span>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h3>Request</h3>
+            <pre>{
+  &quot;method&quot;: &quot;PATCH&quot;,
+  &quot;path&quot;: &quot;/tasks/88fb7d4b-063c-4d36-9228-4fe0b464cca7&quot;,
+  &quot;body&quot;: {
+    &quot;status&quot;: &quot;DONE&quot;,
+    &quot;priority&quot;: &quot;HIGH&quot;
+  }
+}</pre>
+          </div>
+          <div class="panel">
+            <h3>Response</h3>
+            <pre>{
+  &quot;status&quot;: 200,
+  &quot;statusText&quot;: &quot;OK&quot;,
+  &quot;body&quot;: {
+    &quot;id&quot;: &quot;88fb7d4b-063c-4d36-9228-4fe0b464cca7&quot;,
+    &quot;title&quot;: &quot;Fix bug 1771580470197&quot;,
+    &quot;description&quot;: &quot;Investigate and fix production issue&quot;,
+    &quot;status&quot;: &quot;DONE&quot;,
+    &quot;priority&quot;: &quot;HIGH&quot;,
+    &quot;createdAt&quot;: &quot;2026-02-20T09:41:10.260Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-02-20T09:41:10.277Z&quot;
+  }
+}</pre>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="screen" id="screen-12" data-filename="12-get-tasks-stats">
+        <div class="screen-header">
+          <h2>12. GET /tasks/stats</h2>
+          <span class="status" style="background:#047857">200 OK</span>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h3>Request</h3>
+            <pre>{
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;path&quot;: &quot;/tasks/stats&quot;,
+  &quot;body&quot;: null
+}</pre>
+          </div>
+          <div class="panel">
+            <h3>Response</h3>
+            <pre>{
+  &quot;status&quot;: 200,
+  &quot;statusText&quot;: &quot;OK&quot;,
+  &quot;body&quot;: {
+    &quot;total&quot;: 3,
+    &quot;byStatus&quot;: {
+      &quot;TODO&quot;: 1,
+      &quot;IN_PROGRESS&quot;: 0,
+      &quot;DONE&quot;: 2
+    },
+    &quot;byPriority&quot;: {
+      &quot;LOW&quot;: 1,
+      &quot;MEDIUM&quot;: 0,
+      &quot;HIGH&quot;: 2
+    },
+    &quot;completionRate&quot;: 66.67
+  }
+}</pre>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="screen" id="screen-13" data-filename="13-delete-tasks-c495212e-abfe-4f23-a357-b660ffe2b9d6">
+        <div class="screen-header">
+          <h2>13. DELETE /tasks/c495212e-abfe-4f23-a357-b660ffe2b9d6</h2>
+          <span class="status" style="background:#047857">204 No Content</span>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h3>Request</h3>
+            <pre>{
+  &quot;method&quot;: &quot;DELETE&quot;,
+  &quot;path&quot;: &quot;/tasks/c495212e-abfe-4f23-a357-b660ffe2b9d6&quot;,
+  &quot;body&quot;: null
+}</pre>
+          </div>
+          <div class="panel">
+            <h3>Response</h3>
+            <pre>{
+  &quot;status&quot;: 204,
+  &quot;statusText&quot;: &quot;No Content&quot;,
+  &quot;body&quot;: null
+}</pre>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="screen" id="screen-14" data-filename="14-get-tasks-c495212e-abfe-4f23-a357-b660ffe2b9d6">
+        <div class="screen-header">
+          <h2>14. GET /tasks/c495212e-abfe-4f23-a357-b660ffe2b9d6</h2>
+          <span class="status" style="background:#b91c1c">404 Not Found</span>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h3>Request</h3>
+            <pre>{
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;path&quot;: &quot;/tasks/c495212e-abfe-4f23-a357-b660ffe2b9d6&quot;,
+  &quot;body&quot;: null
+}</pre>
+          </div>
+          <div class="panel">
+            <h3>Response</h3>
+            <pre>{
+  &quot;status&quot;: 404,
+  &quot;statusText&quot;: &quot;Not Found&quot;,
+  &quot;body&quot;: {
+    &quot;statusCode&quot;: 404,
+    &quot;timestamp&quot;: &quot;2026-02-20T09:41:10.284Z&quot;,
+    &quot;path&quot;: &quot;/api/tasks/c495212e-abfe-4f23-a357-b660ffe2b9d6&quot;,
+    &quot;message&quot;: &quot;Task with id c495212e-abfe-4f23-a357-b660ffe2b9d6 not found&quot;
+  }
+}</pre>
+          </div>
+        </div>
+      </section>
+    
+
+      <section class="screen" id="screen-15" data-filename="15-get-tasks">
+        <div class="screen-header">
+          <h2>15. GET /tasks</h2>
+          <span class="status" style="background:#047857">200 OK</span>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h3>Request</h3>
+            <pre>{
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;path&quot;: &quot;/tasks&quot;,
+  &quot;body&quot;: null
+}</pre>
+          </div>
+          <div class="panel">
+            <h3>Response</h3>
+            <pre>{
+  &quot;status&quot;: 200,
+  &quot;statusText&quot;: &quot;OK&quot;,
+  &quot;body&quot;: [
+    {
+      &quot;id&quot;: &quot;63df0d79-46f4-4348-8a48-423f725e1fa4&quot;,
+      &quot;title&quot;: &quot;Write tests 1771580470197&quot;,
+      &quot;description&quot;: &quot;Write unit tests for services&quot;,
+      &quot;status&quot;: &quot;DONE&quot;,
+      &quot;priority&quot;: &quot;LOW&quot;,
+      &quot;createdAt&quot;: &quot;2026-02-20T09:41:10.262Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-02-20T09:41:10.262Z&quot;
+    },
+    {
+      &quot;id&quot;: &quot;88fb7d4b-063c-4d36-9228-4fe0b464cca7&quot;,
+      &quot;title&quot;: &quot;Fix bug 1771580470197&quot;,
+      &quot;description&quot;: &quot;Investigate and fix production issue&quot;,
+      &quot;status&quot;: &quot;DONE&quot;,
+      &quot;priority&quot;: &quot;HIGH&quot;,
+      &quot;createdAt&quot;: &quot;2026-02-20T09:41:10.260Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-02-20T09:41:10.277Z&quot;
+    }
+  ]
+}</pre>
+          </div>
+        </div>
+      </section>
+    
+  </div>
+</body>
+</html>

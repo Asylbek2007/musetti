@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-02-20T10:01:09.559Z",
+  "desktop": [
+    "01-login-desktop.png",
+    "02-dashboard-desktop.png",
+    "03-after-create-desktop.png",
+    "04-filter-status-todo-desktop.png",
+    "05-filter-priority-high-desktop.png",
+    "06-filters-reset-desktop.png",
+    "07-after-status-update-desktop.png",
+    "08-stats-panel-desktop.png",
+    "09-after-delete-desktop.png",
+    "10-final-dashboard-desktop.png"
+  ],
+  "mobile": [
+    "11-login-mobile.png",
+    "12-dashboard-mobile.png"
+  ],
+  "createdTasks": [
+    "UI Snapshot 1771581652494 - Planning",
+    "UI Snapshot 1771581652494 - Bugfix",
+    "UI Snapshot 1771581652494 - Testing"
+  ]
+}

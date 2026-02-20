@@ -1,0 +1,366 @@
+{
+  "generatedAt": "2026-02-20T09:41:10.285Z",
+  "results": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/tasks",
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "statusText": "Unauthorized",
+        "body": {
+          "statusCode": 401,
+          "timestamp": "2026-02-20T09:41:10.222Z",
+          "path": "/api/tasks",
+          "message": "Unauthorized"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/auth/login",
+        "body": {
+          "username": "admin",
+          "password": "admin123"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "body": {
+          "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4iLCJpYXQiOjE3NzE1ODA0NzAsImV4cCI6MTc3MTU4NDA3MH0.GKnAPmUmQUZHDL-h0bKxuocutMZUhlalSBqMgiOtNhM"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/tasks",
+        "body": {
+          "title": "Prepare report 1771580470197",
+          "description": "Collect metrics and prepare final report",
+          "status": "TODO",
+          "priority": "HIGH"
+        }
+      },
+      "response": {
+        "status": 201,
+        "statusText": "Created",
+        "body": {
+          "id": "c495212e-abfe-4f23-a357-b660ffe2b9d6",
+          "title": "Prepare report 1771580470197",
+          "description": "Collect metrics and prepare final report",
+          "status": "TODO",
+          "priority": "HIGH",
+          "createdAt": "2026-02-20T09:41:10.252Z",
+          "updatedAt": "2026-02-20T09:41:10.252Z"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/tasks",
+        "body": {
+          "title": "Fix bug 1771580470197",
+          "description": "Investigate and fix production issue",
+          "status": "IN_PROGRESS",
+          "priority": "MEDIUM"
+        }
+      },
+      "response": {
+        "status": 201,
+        "statusText": "Created",
+        "body": {
+          "id": "88fb7d4b-063c-4d36-9228-4fe0b464cca7",
+          "title": "Fix bug 1771580470197",
+          "description": "Investigate and fix production issue",
+          "status": "IN_PROGRESS",
+          "priority": "MEDIUM",
+          "createdAt": "2026-02-20T09:41:10.260Z",
+          "updatedAt": "2026-02-20T09:41:10.260Z"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/tasks",
+        "body": {
+          "title": "Write tests 1771580470197",
+          "description": "Write unit tests for services",
+          "status": "DONE",
+          "priority": "LOW"
+        }
+      },
+      "response": {
+        "status": 201,
+        "statusText": "Created",
+        "body": {
+          "id": "63df0d79-46f4-4348-8a48-423f725e1fa4",
+          "title": "Write tests 1771580470197",
+          "description": "Write unit tests for services",
+          "status": "DONE",
+          "priority": "LOW",
+          "createdAt": "2026-02-20T09:41:10.262Z",
+          "updatedAt": "2026-02-20T09:41:10.262Z"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/tasks",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "body": [
+          {
+            "id": "63df0d79-46f4-4348-8a48-423f725e1fa4",
+            "title": "Write tests 1771580470197",
+            "description": "Write unit tests for services",
+            "status": "DONE",
+            "priority": "LOW",
+            "createdAt": "2026-02-20T09:41:10.262Z",
+            "updatedAt": "2026-02-20T09:41:10.262Z"
+          },
+          {
+            "id": "88fb7d4b-063c-4d36-9228-4fe0b464cca7",
+            "title": "Fix bug 1771580470197",
+            "description": "Investigate and fix production issue",
+            "status": "IN_PROGRESS",
+            "priority": "MEDIUM",
+            "createdAt": "2026-02-20T09:41:10.260Z",
+            "updatedAt": "2026-02-20T09:41:10.260Z"
+          },
+          {
+            "id": "c495212e-abfe-4f23-a357-b660ffe2b9d6",
+            "title": "Prepare report 1771580470197",
+            "description": "Collect metrics and prepare final report",
+            "status": "TODO",
+            "priority": "HIGH",
+            "createdAt": "2026-02-20T09:41:10.252Z",
+            "updatedAt": "2026-02-20T09:41:10.252Z"
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/tasks?status=TODO",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "body": [
+          {
+            "id": "c495212e-abfe-4f23-a357-b660ffe2b9d6",
+            "title": "Prepare report 1771580470197",
+            "description": "Collect metrics and prepare final report",
+            "status": "TODO",
+            "priority": "HIGH",
+            "createdAt": "2026-02-20T09:41:10.252Z",
+            "updatedAt": "2026-02-20T09:41:10.252Z"
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/tasks?priority=HIGH&sortDirection=ASC",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "body": [
+          {
+            "id": "c495212e-abfe-4f23-a357-b660ffe2b9d6",
+            "title": "Prepare report 1771580470197",
+            "description": "Collect metrics and prepare final report",
+            "status": "TODO",
+            "priority": "HIGH",
+            "createdAt": "2026-02-20T09:41:10.252Z",
+            "updatedAt": "2026-02-20T09:41:10.252Z"
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/tasks?createdFrom=2026-01-01T00:00:00.000Z&createdTo=2026-12-31T23:59:59.999Z",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "body": [
+          {
+            "id": "63df0d79-46f4-4348-8a48-423f725e1fa4",
+            "title": "Write tests 1771580470197",
+            "description": "Write unit tests for services",
+            "status": "DONE",
+            "priority": "LOW",
+            "createdAt": "2026-02-20T09:41:10.262Z",
+            "updatedAt": "2026-02-20T09:41:10.262Z"
+          },
+          {
+            "id": "88fb7d4b-063c-4d36-9228-4fe0b464cca7",
+            "title": "Fix bug 1771580470197",
+            "description": "Investigate and fix production issue",
+            "status": "IN_PROGRESS",
+            "priority": "MEDIUM",
+            "createdAt": "2026-02-20T09:41:10.260Z",
+            "updatedAt": "2026-02-20T09:41:10.260Z"
+          },
+          {
+            "id": "c495212e-abfe-4f23-a357-b660ffe2b9d6",
+            "title": "Prepare report 1771580470197",
+            "description": "Collect metrics and prepare final report",
+            "status": "TODO",
+            "priority": "HIGH",
+            "createdAt": "2026-02-20T09:41:10.252Z",
+            "updatedAt": "2026-02-20T09:41:10.252Z"
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/tasks/c495212e-abfe-4f23-a357-b660ffe2b9d6",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "body": {
+          "id": "c495212e-abfe-4f23-a357-b660ffe2b9d6",
+          "title": "Prepare report 1771580470197",
+          "description": "Collect metrics and prepare final report",
+          "status": "TODO",
+          "priority": "HIGH",
+          "createdAt": "2026-02-20T09:41:10.252Z",
+          "updatedAt": "2026-02-20T09:41:10.252Z"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "path": "/tasks/88fb7d4b-063c-4d36-9228-4fe0b464cca7",
+        "body": {
+          "status": "DONE",
+          "priority": "HIGH"
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "body": {
+          "id": "88fb7d4b-063c-4d36-9228-4fe0b464cca7",
+          "title": "Fix bug 1771580470197",
+          "description": "Investigate and fix production issue",
+          "status": "DONE",
+          "priority": "HIGH",
+          "createdAt": "2026-02-20T09:41:10.260Z",
+          "updatedAt": "2026-02-20T09:41:10.277Z"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/tasks/stats",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "body": {
+          "total": 3,
+          "byStatus": {
+            "TODO": 1,
+            "IN_PROGRESS": 0,
+            "DONE": 2
+          },
+          "byPriority": {
+            "LOW": 1,
+            "MEDIUM": 0,
+            "HIGH": 2
+          },
+          "completionRate": 66.67
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "path": "/tasks/c495212e-abfe-4f23-a357-b660ffe2b9d6",
+        "body": null
+      },
+      "response": {
+        "status": 204,
+        "statusText": "No Content",
+        "body": null
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/tasks/c495212e-abfe-4f23-a357-b660ffe2b9d6",
+        "body": null
+      },
+      "response": {
+        "status": 404,
+        "statusText": "Not Found",
+        "body": {
+          "statusCode": 404,
+          "timestamp": "2026-02-20T09:41:10.284Z",
+          "path": "/api/tasks/c495212e-abfe-4f23-a357-b660ffe2b9d6",
+          "message": "Task with id c495212e-abfe-4f23-a357-b660ffe2b9d6 not found"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/tasks",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "body": [
+          {
+            "id": "63df0d79-46f4-4348-8a48-423f725e1fa4",
+            "title": "Write tests 1771580470197",
+            "description": "Write unit tests for services",
+            "status": "DONE",
+            "priority": "LOW",
+            "createdAt": "2026-02-20T09:41:10.262Z",
+            "updatedAt": "2026-02-20T09:41:10.262Z"
+          },
+          {
+            "id": "88fb7d4b-063c-4d36-9228-4fe0b464cca7",
+            "title": "Fix bug 1771580470197",
+            "description": "Investigate and fix production issue",
+            "status": "DONE",
+            "priority": "HIGH",
+            "createdAt": "2026-02-20T09:41:10.260Z",
+            "updatedAt": "2026-02-20T09:41:10.277Z"
+          }
+        ]
+      }
+    }
+  ]
+}

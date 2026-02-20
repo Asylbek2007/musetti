@@ -1,0 +1,1 @@
+{"version":3,"file":"jwt.config.js","sourceRoot":"","sources":["../../src/config/jwt.config.ts"],"names":[],"mappings":";;AAIA,oCAUC;AAVD,SAAgB,YAAY,CAAC,aAA4B;IACvD,OAAO;QACL,MAAM,EAAE,aAAa,CAAC,UAAU,CAAS,YAAY,CAAC;QACtD,WAAW,EAAE;YACX,SAAS,EAAE,aAAa,CAAC,GAAG,CAC1B,gBAAgB,EAChB,IAAI,CACU;SACjB;KACF,CAAC;AACJ,CAAC"}
